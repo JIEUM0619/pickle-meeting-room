@@ -64,9 +64,9 @@
   .tabs::-webkit-scrollbar{ display:none; }
   .tab{
     flex:0 0 auto; display:flex; align-items:center; gap:5px;
-    font-family:inherit; font-size:13px; font-weight:700; color:#4d453b;
+    font-family:inherit; font-size:12.5px; font-weight:700; color:#4d453b;
     background:#fffdf8; border:1px solid var(--line); border-radius:999px;
-    padding:10px 14px; cursor:pointer; white-space:nowrap;
+    padding:9px 12px; cursor:pointer; white-space:nowrap;
     box-shadow:0 2px 6px rgba(120,96,60,.05);
     transition:background .18s ease, color .18s ease, transform .12s ease, border-color .18s ease;
   }
@@ -133,7 +133,7 @@
   .pin{
     position:absolute; transform:translate(-50%,-50%);
     display:flex; align-items:center; gap:6px;
-    font-family:inherit; font-size:12.5px; font-weight:800; color:#3a332b;
+    font-family:inherit; font-size:13px; font-weight:800; color:#3a332b;
     background:#fffdf9; border:1px solid #ece1d0; border-radius:999px;
     padding:7px 12px 7px 10px; cursor:pointer; white-space:nowrap;
     box-shadow:0 8px 20px rgba(120,90,50,.18), 0 1px 0 rgba(255,255,255,.9) inset;
@@ -300,19 +300,19 @@
         <source srcset="office-map.webp" type="image/webp" />
         <img src="office-map.png" alt="지은님의 3D 오피스 지도" />
       </picture>
-      <button class="pin" data-sec="todo" style="left:26%;top:47%;animation-delay:.05s">
+      <button class="pin" data-sec="todo" style="left:28%;top:46%;animation-delay:.05s">
         <i class="d" style="background:#e8734f"></i><span class="e">📝</span>오늘 할 일
       </button>
-      <button class="pin" data-sec="edit" style="left:57%;top:13%;animation-delay:.12s">
+      <button class="pin" data-sec="edit" style="left:57%;top:12.5%;animation-delay:.12s">
         <i class="d" style="background:#e0574a"></i><span class="e">🎬</span>보험에디트
       </button>
-      <button class="pin" data-sec="wedding" style="left:77%;top:31%;animation-delay:.19s">
+      <button class="pin" data-sec="wedding" style="left:78%;top:30%;animation-delay:.19s">
         <i class="d" style="background:#e8734f"></i><span class="e">💍</span>결혼준비
       </button>
-      <button class="pin" data-sec="home" style="left:79%;top:63%;animation-delay:.26s">
+      <button class="pin" data-sec="home" style="left:80%;top:62%;animation-delay:.26s">
         <i class="d" style="background:#e0574a"></i><span class="e">🏠</span>신혼집
       </button>
-      <button class="pin" data-sec="bongji" style="left:43%;top:84%;animation-delay:.33s">
+      <button class="pin" data-sec="bongji" style="left:46%;top:84%;animation-delay:.33s">
         <i class="d" style="background:#2e2a25"></i><span class="e">🐶</span>봉지 케어
       </button>
     </div>
@@ -523,8 +523,8 @@
       requestAnimationFrame(function () {
         var el = host.firstElementChild;
         if (!el) return;
-        var top = el.getBoundingClientRect().top + window.pageYOffset - 12;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 84;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       });
     }
   }
@@ -532,8 +532,8 @@
   function select(sec) {
     if (sec === current && host.firstElementChild) {
       var el = host.firstElementChild;
-      var top = el.getBoundingClientRect().top + window.pageYOffset - 12;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       return;
     }
     render(sec, true);
